@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДСНС Подільського краю</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0b1f3a;
+            --accent-blue: #1a3a5f;
+            --bg-light: #f4f7f9;
+            --text-dark: #2d3436;
+            --white: #ffffff;
+            --success: #2ecc71;
+            --warning: #f1c40f;
+            --danger: #e74c3c;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 20px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .logo-container img {
+            width: 80px;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- MAIN SECTION --- */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        /* --- OPERATIVE STATS --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-weight: 600;
+            color: #636e72;
+        }
+
+        .stat-card .emoji-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 4rem;
+            opacity: 0.2;
+            transition: var(--transition);
+        }
+
+        .stat-card.active .emoji-overlay {
+            transform: translate(-50%, -50%) scale(1.5);
+            opacity: 0.3;
+        }
+
+        .pulse-effect {
+            animation: pulse 0.5s ease-out;
+        }
+
+        /* --- RADIATION BLOCK --- */
+        .radiation-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 50px;
+        }
+
+        .radiation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .rad-card {
+            padding: 15px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            border-left: 5px solid var(--success);
+            transition: var(--transition);
+        }
+
+        .rad-card.update-flash {
+            background: #e1f5fe;
+            transform: scale(1.02);
+        }
+
+        .rad-value {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .rad-city {
+            font-size: 0.85rem;
+            color: #636e72;
+        }
+
+        /* --- NEWS ACCORDION --- */
+        .accordion-item {
+            background: var(--white);
+            margin-bottom: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .accordion-header {
+            padding: 20px;
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background: #fdfdfd;
+            color: var(--accent-blue);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 20px;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            background: #fafafa;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 200px;
+            padding: 20px;
+        }
+
+        /* --- BUTTONS --- */
+        .action-btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            text-align: center;
+            min-width: 250px;
+        }
+
+        .btn-online {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        .btn-form {
+            background: var(--warning);
+            color: var(--primary-dark);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            filter: brightness(1.1);
+        }
+
+        /* --- FOOTER/MANAGEMENT --- */
+        .management {
+            background: #eee;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.2rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
